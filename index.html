@@ -350,23 +350,29 @@ function render(){
  company.setAttribute('aria-pressed',company.classList.contains('active'))
  const filtered=q.value||group.value||shape.value
  $('#reset').hidden=!filtered&&!sort.selectedIndex
- $('#count').textContent=(filtered?'검색 결과 ':'전체 ')+matches.length+'편'
+ // 전체 화면: 모양(세로·가로·이미지)마다 한 칸씩. 가로·세로를 골랐을 땐 그 모양 한 칸
+ const ents=[]
+ for(const x of matches){
+  if(shape.value||ori)ents.push([x,selected(x)])
+  else for(const o of ['세로','가로','이미지']){const f=x.files.find(f=>oriOf(f[0])===o);if(f)ents.push([x,f])}
+ }
+ $('#count').textContent=(filtered?'검색 결과 ':'전체 ')+ents.length+'개'
  const list=$('#list')
  list.replaceChildren()
  if(!matches.length)list.innerHTML='<p>'+(q.value||shape.value||ori?'조건에 맞는 영상이 없습니다.':biz?biz+' 업종 영상은 아직 없습니다.':'아직 올린 영상이 없습니다.')+'</p>'
  let last,grid
- for(const x of matches){
+ for(const [x,sel] of ents){
  const key=sort.selectedIndex===2?'이름순':x.demo?'예시 · '+x.date.slice(0,7).replace('-','년 ')+'월':'실제 자료'
  if(key!==last){
  if(last||key.startsWith('예시'))list.append(Object.assign(document.createElement('h3'),{textContent:key}))
  grid=document.createElement('div');grid.className='grid';list.append(grid);last=key
  }
- const [type,file]=selected(x),btn=document.createElement('div');btn.tabIndex=0;btn.setAttribute('role','button');btn.onkeydown=e=>{if(e.key==='Enter'&&e.target===btn)openItem(x)}
+ const [type,file]=sel,FS=shape.value?[sel]:x.files.filter(f=>oriOf(f[0])===oriOf(type)),btn=document.createElement('div');btn.tabIndex=0;btn.setAttribute('role','button');btn.onkeydown=e=>{if(e.key==='Enter'&&e.target===btn)openItem(x,sel)}
  btn.className='tile '+(type==='릴스'?'':type==='가로'?'wide':'feed')
- btn.innerHTML='<figure><img '+(grid.children.length<30&&list.children.length<3?'':'loading="lazy" ')+'alt="" src="thumbs/'+file.replace('.mp4','.jpg')+'"></figure><span class="name"><strong>'+x.name+'</strong></span><span class="info"><small>'+(x.demo&&sort.selectedIndex===2?'예시 · ':'')+(shape.value||x.tag||x.tags[0])+(x.files.length>1?' · '+x.files.length+'종':'')+'</small><em>'+(type==='그림'?'JPG':'0:'+x.sec)+'</em></span>'
- btn.onclick=()=>openItem(x);grid.append(btn)
+ btn.innerHTML='<figure><img '+(grid.children.length<30&&list.children.length<3?'':'loading="lazy" ')+'alt="" src="thumbs/'+file.replace('.mp4','.jpg')+'"></figure><span class="name"><strong>'+x.name+'</strong></span><span class="info"><small>'+(x.demo&&sort.selectedIndex===2?'예시 · ':'')+(shape.value||x.tag||x.tags[0])+(FS.length>1?' · '+FS.length+'종':'')+'</small><em>'+(type==='그림'?'JPG':'0:'+x.sec)+'</em></span>'
+ btn.onclick=()=>openItem(x,sel);grid.append(btn)
  // PC: 이름 옆 바로 받기 단추 (모양이 여러 개면 작은 목록)
- const fs=shape.value?[selected(x)]:ori?x.files.filter(f=>oriOf(f[0])===ori):x.files, ico='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>'
+ const fs=FS, ico='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>'
  const nameEl=btn.querySelector('.name'), dl=document.createElement(fs.length>1?'span':'a')
  dl.className='dl';dl.innerHTML=ico;dl.title='내려받기';dl.setAttribute('aria-label',x.name+' 내려받기')
  if(fs.length===1){dl.href='files/'+fs[0][1];dl.download=fs[0][1];dl.onclick=e=>e.stopPropagation()}
@@ -378,7 +384,7 @@ function render(){
  }
  window.scrollTo(0,0);drawCtl()
 }
-function openItem(x){
+function openItem(x,f0){
  $('#title').textContent='#'+x.no+'  '+x.name
  $('#meta').textContent=(x.demo?'예시 ':'수정 ')+x.date+' · '+x.tags.join(' / ')
  dialog.showModal()
@@ -395,7 +401,7 @@ function openItem(x){
  const b=document.createElement('button');b.textContent=v[0];b.className=v===f?'active':'';b.onclick=()=>preview(v);return b
  }))
  }
- preview(selected(x))
+ preview(f0||selected(x))
 }
 document.addEventListener('click',()=>document.querySelectorAll('.dlmenu').forEach(o=>o.hidden=true))
 $('#close').onclick=()=>dialog.close()
@@ -417,7 +423,7 @@ function drawShapes(el){ el.replaceChildren(...Object.keys(ratios).map(f => btn(
 function drawCtl(){
   ctl.replaceChildren(); $('#shapes').replaceChildren(); $('#go').hidden = M !== '2'
   if (T === '3') { const n = $('#count').textContent.replace(/^\D+/, ''), nm = [group.value, shape.value].filter(Boolean).join(' · ') || '전체'
-    $('#count').innerHTML = SV === '3' ? nm + '<small>' + n + '</small>' : nm + ' <b>' + n.replace('편', '') + '</b>편'
+    $('#count').innerHTML = SV === '3' ? nm + '<small>' + n + '</small>' : nm + ' <b>' + n.replace('개', '') + '</b>개'
     const lab = sort.options[sort.selectedIndex].text, arrow = ['↓', '↑', '가'][sort.selectedIndex]
     $('#sortBtn').innerHTML = SV === '3' ? '<span><i>' + arrow + '</i>' + lab + '</span>' : lab + '<i>' + arrow + '</i>'
     $('#sortBtn').onclick = () => { sort.selectedIndex = (sort.selectedIndex + 1) % 3; render() } }
