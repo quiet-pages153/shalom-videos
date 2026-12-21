@@ -182,6 +182,30 @@ body.S3 #sortBtn i{background:none;padding:0;color:#e3003f;font-weight:800;margi
 /* ===== 9판: 초기화 뺌, 정렬은 글씨만, 글씨 굵기 강약 3가지 (w=1 / w=2 / w=3) ===== */
 body.T3 #reset{display:none!important}
 body.T3 #sort{background:none;width:auto;margin-left:auto;padding:0;text-align-last:right;font-size:14px;font-weight:500;color:#38383e}
+body.T3 #shape{background:none;width:auto;margin-left:auto;padding:0;text-align-last:right;font-size:14px;font-weight:500;color:#38383e;box-shadow:none}
+body.T3 #shape.active{color:#e3003f;font-weight:700}
+body.W3 #shape{font-weight:400}body.W3 #shape.active{font-weight:700}
+.shprow{display:flex;align-items:center;gap:5px;margin:0 0 0 10px;flex:none}
+.shprow button{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 11px;border-radius:15px;background:#f0f0f3;color:#17171a;font-size:14px;font-weight:500}
+.shprow button.on{background:#ffe3ea;color:#b3002f;font-weight:700}
+.shprow svg{flex:none}
+.bizrow{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.bizrow::-webkit-scrollbar{display:none}
+.bizrow button{flex:none;height:30px;padding:0 12px;border-radius:15px;background:#f0f0f3;color:#17171a;font-size:14px;font-weight:500}
+.bizrow .one{display:flex;align-items:center;gap:5px;padding:0 10px 0 12px;font-weight:600;box-shadow:inset 0 0 0 1.5px #17171a;background:#fff}
+.bizrow .one.on{box-shadow:none}
+.bizopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.bizopts button{display:flex;align-items:center;justify-content:space-between;height:42px;padding:0 13px;border-radius:10px;background:#f0f0f3;color:#17171a;font-size:16px;font-weight:600;text-align:left;white-space:nowrap}
+.bizopts u{text-decoration:none;font-size:14px;font-weight:500;color:#38383e}
+.bizfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;min-height:36px}
+.bizfoot span{font-size:14px;color:#38383e;word-break:keep-all}.bizfoot span.warn{color:#b3002f;font-weight:700}
+.bizfoot button{flex:none;display:flex;align-items:center;gap:5px;height:30px;padding:0 13px 0 10px;border-radius:15px;background:#f0f0f3;color:#17171a;font-size:14px;font-weight:600}
+.bizfoot button.ok{height:36px;padding:0 18px;border-radius:18px;background:#b3002f;color:#fff;font-size:16px;font-weight:700}
+.bizopts button[aria-pressed=true]{background:#ffe3ea;color:#b3002f;font-weight:700}
+.bizopts button.on{background:#17171a;color:#fff}.bizopts button.on u{color:#fff}
+.bizrow{flex-wrap:wrap}
+.bizrow button.on{background:#17171a;color:#fff;font-weight:700}
+@media(max-width:599px){.shprow svg{display:none}.shprow{gap:4px;margin-left:4px}.shprow button{padding:0 10px}}
 body.T3 #hero strong{font-weight:800}
 body.T3 #hero span{font-weight:400}
 body.T3 section{height:44px}
@@ -209,13 +233,14 @@ body.W3 .name strong{font-weight:700}
 /* ===== PC 화면 (900px부터): 넓게, 한 줄 6개, 영상 창은 가운데에 영상 왼쪽·받기 오른쪽 ===== */
 @media(min-width:900px){
 main{max-width:1360px;padding:0 40px 80px}
-body.T3 #hero{margin:0 -40px;padding:30px 40px 64px}
-body.T3 #hero img{height:36px}
-body.T3 #hero strong{font-size:28px}
-#menuBtn{left:32px;top:24px}
-body.T3 aside{margin:-44px -40px 0;padding:8px 40px 10px;background:none;gap:28px}
-body.T3 aside .srow{flex:none;width:380px}
-body.T3 aside #ctl{flex:1;min-width:0}
+body.T3 #hero{margin:0 -40px;padding:20px 40px 70px;display:flex;align-items:center;gap:14px;text-align:left}
+body.T3 #hero img{height:34px;margin:0}
+body.T3 #hero strong{font-size:24px}
+body.T3 #hero span{display:none}
+#menuBtn{position:static;flex:none;margin-left:-6px}
+body.T3 aside{display:block;margin:-44px -40px 0;padding:8px 40px 10px;background:none}
+body.T3 aside .srow{width:560px;max-width:100%;margin:0 auto}
+body.T3 aside #ctl{margin-top:22px}
 body.T3 .quick{margin-top:0;gap:26px}
 body.T3 aside:after{content:"";position:absolute;inset:44px 0 0;background:#fff;z-index:-1}
 .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 18px}
@@ -272,7 +297,7 @@ body:has(>.band-float) main{padding-bottom:120px}
 <div id="hero"></div>
 <aside>
 <div class="srow"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="query" placeholder="제목, 번호, 묶음 검색" aria-label="자료 검색"></label><button class="go" id="go" hidden>고르기</button></div>
-<div class="hid"><button id="company"></button><select id="group"><option value="">전체 묶음</option></select><select id="shape"><option value="">모든 모양</option></select></div><div id="ctl"></div>
+<div class="hid"><button id="company"></button><select id="group"><option value="">전체 묶음</option></select><select id="shape"><option value="">모양 전체</option></select></div><div id="ctl"></div>
 </aside>
 <section><b id="count"></b><span class="shapes" id="shapes"></span><button id="reset">초기화</button><button id="sortBtn"></button><select id="sort" aria-label="정렬"><option>최신순</option><option>오래된순</option><option>이름순</option></select></section>
 <div id="list"></div>
@@ -295,7 +320,13 @@ const ITEMS = [
 const $=s=>document.querySelector(s), q=$('#query'), group=$('#group'), shape=$('#shape'), sort=$('#sort'), company=$('#company'), dialog=$('#detail')
 const ratios={릴스:'9:16',피드:'4:5',가로:'16:9',그림:'4:5'}
 const groups=['브랜드 영상','타깃 광고','포트폴리오']
-const DESC={'브랜드 영상':'샬롬이라는 회사를 알리는 영상입니다. 회사 소개, 시공 모음, 홈페이지 안내가 여기 있습니다.','타깃 광고':'특정 업종 사장님을 겨냥해 문의를 받는 영상입니다. 학원 개원, 학원 교체처럼 업종과 때에 맞춰 만듭니다.','포트폴리오':'업체별로 작업한 영상을 업체 이름으로 모아 두는 곳입니다.'}
+// 포트폴리오 업종 구분. 업체 영상을 넣을 때: {no:'09', name:'업체 이름', use:'포트폴리오', tag:'학원', sec:20, files:[...]} 처럼 tag에 아래 업종 중 하나
+const BIZ=['학원','운동','병원·약국','상담·돌봄센터','은행·기관','기업·부동산','카페·식당','휴대폰','꽃·헤어·뷰티','패션·리빙·취미','교회','기타']
+// 폰에서 업종 단추 옆에 바로 보이는 자주 찾는 업종. 각자 별표로 고르고 그 기기에만 저장(3개까지)
+let FREQ=['학원','운동','상담·돌봄센터']
+try{const v=JSON.parse(localStorage.getItem('shalom-videos-freq'));if(Array.isArray(v))FREQ=v.filter(x=>BIZ.includes(x)).slice(0,3)}catch(e){}
+let biz=''
+const DESC={'브랜드 영상':'회사 소개·시공 모음·홈페이지 안내 영상','타깃 광고':'학원 개원·교체처럼 업종에 맞춘 광고 영상','포트폴리오':'업체별 작업 영상을 업종별·업체 이름으로 모음'}
 groups.forEach(g=>group.add(new Option(g,g)))
 Object.keys(ratios).forEach(f=>shape.add(new Option(f,f)))
 const all=ITEMS.map(x=>({...x,tags:[x.use,...(x.tag?[x.tag]:[])],date:'2026-12-20'}))
@@ -304,10 +335,14 @@ for(let j=0;j<0;j++){
  const tags=[...new Set([tag,x.use])]
  all.push({...x,no:String(121-j),demo:true,tags,date:new Date(Date.UTC(2026,11,18-j*3)).toISOString().slice(0,10),name:['채널 간판','외벽 시공','야간 점등','입구 사인','창문 시트','돌출 간판','간판 교체','실내 사인'][j%8]+' '+['현장','모음','이야기','편'][j%4]})
 }
-const selected=x=>x.files.find(f=>f[0]===shape.value)||x.files[0]
+let ori=''   // 가로·세로 고르기('' / '가로' / '세로'). 세로 = 릴스·피드, 그림은 영상이 아니라 뺌
+const oriOf=t=>t==='가로'?'가로':t==='그림'?'이미지':'세로'
+const selected=x=>x.files.find(f=>f[0]===shape.value)||(ori&&x.files.find(f=>oriOf(f[0])===ori))||x.files[0]
 function render(){
+ if(shape.value)ori=''
+ if(group.value!=='포트폴리오')biz=''
  const words=q.value.trim().replace(/#/g,'').split(/\s+/)
- const matches=all.filter(x=>(!group.value||x.tags.includes(group.value))&&(!shape.value||selected(x)[0]===shape.value)&&words.every(w=>/^\d+$/.test(w)?+w===+x.no:[x.name,...x.tags,...x.files.map(f=>f[0])].join(' ').includes(w)))
+ const matches=all.filter(x=>(!group.value||x.tags.includes(group.value))&&(!shape.value||selected(x)[0]===shape.value)&&(!ori||oriOf(selected(x)[0])===ori)&&(!biz||(x.tag||'기타')===biz)&&words.every(w=>/^\d+$/.test(w)?+w===+x.no:[x.name,...x.tags,...x.files.map(f=>f[0])].join(' ').includes(w)))
  if(sort.selectedIndex===1)matches.reverse()
  if(sort.selectedIndex===2)matches.sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}))
  for(const e of [group,shape])e.classList.toggle('active',!!e.value)
@@ -318,7 +353,7 @@ function render(){
  $('#count').textContent=(filtered?'검색 결과 ':'전체 ')+matches.length+'편'
  const list=$('#list')
  list.replaceChildren()
- if(!matches.length)list.innerHTML='<p>'+(q.value||shape.value?'조건에 맞는 영상이 없습니다.':'아직 올린 영상이 없습니다.')+'</p>'
+ if(!matches.length)list.innerHTML='<p>'+(q.value||shape.value||ori?'조건에 맞는 영상이 없습니다.':biz?biz+' 업종 영상은 아직 없습니다.':'아직 올린 영상이 없습니다.')+'</p>'
  let last,grid
  for(const x of matches){
  const key=sort.selectedIndex===2?'이름순':x.demo?'예시 · '+x.date.slice(0,7).replace('-','년 ')+'월':'실제 자료'
@@ -331,7 +366,7 @@ function render(){
  btn.innerHTML='<figure><img '+(grid.children.length<30&&list.children.length<3?'':'loading="lazy" ')+'alt="" src="thumbs/'+file.replace('.mp4','.jpg')+'"></figure><span class="name"><strong>'+x.name+'</strong></span><span class="info"><small>'+(x.demo&&sort.selectedIndex===2?'예시 · ':'')+(shape.value||x.tag||x.tags[0])+(x.files.length>1?' · '+x.files.length+'종':'')+'</small><em>'+(type==='그림'?'JPG':'0:'+x.sec)+'</em></span>'
  btn.onclick=()=>openItem(x);grid.append(btn)
  // PC: 이름 옆 바로 받기 단추 (모양이 여러 개면 작은 목록)
- const fs=shape.value?[selected(x)]:x.files, ico='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>'
+ const fs=shape.value?[selected(x)]:ori?x.files.filter(f=>oriOf(f[0])===ori):x.files, ico='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>'
  const nameEl=btn.querySelector('.name'), dl=document.createElement(fs.length>1?'span':'a')
  dl.className='dl';dl.innerHTML=ico;dl.title='내려받기';dl.setAttribute('aria-label',x.name+' 내려받기')
  if(fs.length===1){dl.href='files/'+fs[0][1];dl.download=fs[0][1];dl.onclick=e=>e.stopPropagation()}
@@ -399,7 +434,7 @@ function drawCtl(){
     if (shape.value) t.append(btn(shape.value + ' ✕', 0, () => setS(shape.value)))
     ctl.append(t)
     if (T === '3') { const k = document.createElement('div'); k.className = 'quick'
-      k.append(btn('전체', !group.value && !shape.value, () => { group.value = shape.value = ''; render() }), ...groups.slice(0, 4).map(g => btn(g, group.value === g, () => setG(group.value === g ? '' : g))), btn('릴스만', shape.value === '릴스', () => setS('릴스')))
+      k.append(btn('전체', !group.value && !shape.value, () => { group.value = shape.value = ''; render() }), ...groups.slice(0, 4).map(g => btn(g, group.value === g, () => setG(group.value === g ? '' : g))))
       ctl.append(k)
       if (DESC[group.value]) { const d = document.createElement('p'); d.className = 'desc'; d.textContent = DESC[group.value]; ctl.append(d) } }
   } else {                    // 묶음 표지 줄: 묶음마다 대표 그림 + 편 수
@@ -484,4 +519,38 @@ render()
   drawBand()
   window.__testInstall = () => { deferred = {prompt(){}, userChoice: Promise.resolve({outcome: 'dismissed'})}; drawBand() }   // 화면 시험용(진짜 설치 신호 흉내)
 })()
+</script>
+<script>
+// 가로·세로 고르기: 편 수 옆 알약 2개(모양 그림 + 이름). 한 번 누르면 켜지고 다시 누르면 꺼짐
+{const ic={가로:[16,9],세로:[9,16],이미지:[13,13]}, old=drawCtl
+drawCtl=function(){old();document.querySelector('.shprow')?.remove()
+ const r=document.createElement('div');r.className='shprow'
+ r.append(...Object.keys(ic).map(f=>{const b=btn('<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><rect x="'+(9-ic[f][0]/2)+'" y="'+(9-ic[f][1]/2)+'" width="'+ic[f][0]+'" height="'+ic[f][1]+'" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>'+(f==='이미지'?'<circle cx="7" cy="7" r="1.3" fill="currentColor"/><path d="M3.5 13l3.5-3.5 2.5 2.5 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>':'')+'</svg>'+f,ori===f,()=>{ori=ori===f?'':f;shape.value='';render()});b.setAttribute('aria-pressed',ori===f);return b}))
+ $('#count').after(r)
+ if(group.value==='포트폴리오'){
+  const mk=c=>{const z=document.createElement('div');z.className=c;return z}, pick=v=>btn(v,biz===v,()=>{biz=biz===v?'':v;render()})
+  const cnt=v=>all.filter(x=>x.tags.includes('포트폴리오')&&(v==='전체'||(x.tag||'기타')===v)).length
+  const d=ctl.querySelector('.desc'), put=z=>d?d.after(z):ctl.append(z)
+  if(innerWidth>=900){const z=mk('bizrow');z.append(btn('업종 전체',!biz,()=>{biz='';render()}),...BIZ.map(pick));put(z)}
+  else{const z=mk('bizrow'), other=biz&&!FREQ.includes(biz)   // 폰: 단추 하나 + 자주 찾는 업종. 단추를 누르면 아래에서 전체 목록
+   const STAR=on=>'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.5.9-4.7 4.5 1.2 6.4-5.8-3.1-5.8 3.1 1.2-6.4-4.7-4.5 6.5-.9z" fill="'+(on?'#e3003f':'none')+'" stroke="'+(on?'#e3003f':'#17171a')+'" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+   const sheet=(edit,warn)=>{
+    document.querySelector('#filter .line b').textContent=edit?'자주 찾는 업종':'업종 고르기'
+    const o=mk('bizopts'), f=mk('bizfoot')
+    if(edit){o.append(...BIZ.map(v=>{const b=btn(v+STAR(FREQ.includes(v)),0,()=>{
+       if(FREQ.includes(v))FREQ=FREQ.filter(x=>x!==v);else if(FREQ.length>=3)return sheet(1,1);else FREQ=BIZ.filter(x=>x===v||FREQ.includes(x))
+       try{localStorage.setItem('shalom-videos-freq',JSON.stringify(FREQ))}catch(e){}
+       sheet(1)});b.setAttribute('aria-pressed',FREQ.includes(v));return b}))
+     f.innerHTML='<span'+(warn?' class="warn"':'')+'>'+(warn?'3개까지예요. 하나를 먼저 빼 주세요':'별표한 업종이 단추 옆에 바로 나와요 (3개까지)')+'</span>'
+     f.append(btn('완료',0,()=>{fdlg.close();render()},'ok'))}
+    else{o.append(...['전체',...BIZ].map(v=>btn(v+'<u>'+cnt(v)+'편</u>',(biz||'전체')===v,()=>{biz=v==='전체'?'':v;fdlg.close();render()})))
+     f.append(btn(STAR(1)+'자주 찾는 업종 바꾸기',0,()=>sheet(1)))}
+    $('#fbody').replaceChildren(o,f);if(!fdlg.open)fdlg.showModal()}
+   const one=btn((other?biz:'업종 전체')+'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>',other,()=>sheet(0),'one')
+   z.append(one,...FREQ.map(pick));put(z)}
+ }}
+fdlg.addEventListener('close',()=>{if(group.value==='포트폴리오')drawCtl()})
+fdlg.addEventListener('close',()=>document.querySelector('#filter .line b').textContent='고르기')
+addEventListener('resize',()=>{if(group.value==='포트폴리오')drawCtl()})
+render()}
 </script></html>
